@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="assets/images/logo.png" type="image/png" />
   
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="assets/css/custom.css?v=4.6" />
+  <link rel="stylesheet" href="assets/css/custom.css?v=4.7" />
 
   <script>
     tailwind.config = {
@@ -203,7 +203,7 @@
             <p class="text-gray-500 text-xs sm:text-sm mt-0.5" data-i18n="locations.b1Desc">شارع حسان بن ثابت (النخيل سابقاً)، بجانب وقت اللياقة</p>
           </div>
         </div>
-        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-i18n="locations.openNow">مفتوح الآن</span>
+        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-branch-status-badge data-i18n="locations.openNow">مفتوح الآن</span>
       </button>
 
       <button type="button" class="branch-pill" data-branch="1">
@@ -214,7 +214,7 @@
             <p class="text-gray-500 text-xs sm:text-sm mt-0.5" data-i18n="locations.b2Desc">طريق خريص، بجوار وقت اللياقة</p>
           </div>
         </div>
-        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-i18n="locations.openNow">مفتوح الآن</span>
+        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-branch-status-badge data-i18n="locations.openNow">مفتوح الآن</span>
       </button>
 
       <button type="button" class="branch-pill" data-branch="2">
@@ -225,7 +225,7 @@
             <p class="text-gray-500 text-xs sm:text-sm mt-0.5" data-i18n="locations.b3Desc">شارع خالد بن الوليد، بجوار بيور جيم</p>
           </div>
         </div>
-        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-i18n="locations.openNow">مفتوح الآن</span>
+        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-branch-status-badge data-i18n="locations.openNow">مفتوح الآن</span>
       </button>
 
       <button type="button" class="branch-pill" data-branch="3">
@@ -236,7 +236,7 @@
             <p class="text-gray-500 text-xs sm:text-sm mt-0.5" data-i18n="locations.b4Desc">الطريق الدائري الشمالي، بجانب الصالة الاقتصادية</p>
           </div>
         </div>
-        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-i18n="locations.openNow">مفتوح الآن</span>
+        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-branch-status-badge data-i18n="locations.openNow">مفتوح الآن</span>
       </button>
 
       <button type="button" class="branch-pill" data-branch="4">
@@ -247,7 +247,7 @@
             <p class="text-gray-500 text-xs sm:text-sm mt-0.5" data-i18n="locations.b5Desc">طريق الثمامة، بجوار جيمنيشن</p>
           </div>
         </div>
-        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-i18n="locations.openNow">مفتوح الآن</span>
+        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-branch-status-badge data-i18n="locations.openNow">مفتوح الآن</span>
       </button>
 
       <button type="button" class="branch-pill" data-branch="5">
@@ -258,7 +258,7 @@
             <p class="text-gray-500 text-xs sm:text-sm mt-0.5" data-i18n="locations.b6Desc">الطريق الدائري الشمالي الفرعي، بجوار مجمع سجايا الطبي</p>
           </div>
         </div>
-        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-i18n="locations.openNow">مفتوح الآن</span>
+        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-branch-status-badge data-i18n="locations.openNow">مفتوح الآن</span>
       </button>
 
       <button type="button" class="branch-pill" data-branch="6">
@@ -269,7 +269,18 @@
             <p class="text-gray-500 text-xs sm:text-sm mt-0.5" data-i18n="locations.b7Desc">طريق خريص الفرعي، بين بي فت الرجالي والنسائي</p>
           </div>
         </div>
-        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-i18n="locations.openNow">مفتوح الآن</span>
+        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-branch-status-badge data-i18n="locations.openNow">مفتوح الآن</span>
+      </button>
+
+      <button type="button" class="branch-pill" data-branch="7">
+        <div class="flex items-center gap-3">
+          <span class="branch-num">08</span>
+          <div>
+            <h2 class="font-bold text-gray-900 text-base" data-i18n="locations.b8Name">فرع حي السويدي</h2>
+            <p class="text-gray-500 text-xs sm:text-sm mt-0.5" data-i18n="locations.b8Desc">طريق المدينة – بعد محطة المترو على اليمين</p>
+          </div>
+        </div>
+        <span class="text-xs font-bold text-primary bg-primary-pale px-2.5 py-1 rounded-full flex-shrink-0" data-branch-status-badge data-i18n="locations.openNow">مفتوح الآن</span>
       </button>
 
     </div>
@@ -435,9 +446,9 @@
 </a>
 
 <!-- Bilingual Scripts -->
-<script src="assets/js/translations.js?v=4.6"></script>
+<script src="assets/js/translations.js?v=4.7"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@11/dist/motion.min.js"></script>
-<script src="assets/js/main.js?v=4.6"></script>
+<script src="assets/js/main.js?v=4.7"></script>
 
 </body>
 </html>

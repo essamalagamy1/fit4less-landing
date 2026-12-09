@@ -89,8 +89,9 @@
     const mobileNavLangBtn = document.getElementById('mobile-nav-lang-btn');
     if (mobileNavLangBtn) mobileNavLangBtn.setAttribute('aria-label', ariaLabel);
 
-    // 5. Update Interactive Branch Explorer if rendered
+    // 5. Update Interactive Branch Explorer & live open/closed status
     updateBranchDisplay(currentBranchIndex);
+    updateBranchOpenStatus();
 
     // 6. Persist preference
     if (persist) {
@@ -399,8 +400,69 @@
       phone: "0114516498",
       mapUrl: "https://maps.app.goo.gl/3ziims4Yvn3D9XH69",
       embedUrl: "https://maps.google.com/maps?q=24.71791,46.76792&hl=ar&z=15&output=embed"
+    },
+    {
+      id: "suwaidi",
+      nameAr: "فرع حي السويدي",
+      nameEn: "Al-Suwaidi District Branch",
+      descAr: "طريق المدينة – بعد محطة المترو على اليمين",
+      descEn: "Al-Madinah Road – Right after the Metro Station",
+      lat: 24.5850556,
+      lng: 46.6190833,
+      phone: "0114516498",
+      mapUrl: "https://maps.app.goo.gl/VxpzZrGeMfUvckB88?g_st=iw",
+      embedUrl: "https://maps.google.com/maps?q=24.5850556,46.6190833&hl=ar&z=15&output=embed"
     }
   ];
+
+  // Live branch open/closed status (Riyadh time: closed 04:00–06:00 AM, open otherwise)
+  function isBranchOpenNow() {
+    let hour;
+    try {
+      const formatted = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Riyadh',
+        hour: 'numeric',
+        hour12: false
+      }).format(new Date());
+      hour = parseInt(formatted, 10) % 24;
+    } catch (e) {
+      hour = (new Date().getUTCHours() + 3) % 24;
+    }
+    return !(hour >= 4 && hour < 6);
+  }
+
+  function updateBranchOpenStatus() {
+    const isOpen = isBranchOpenNow();
+    const allDicts = getTranslationsDict();
+    const dict = allDicts && allDicts[currentLang] ? allDicts[currentLang] : null;
+    const isAr = currentLang === 'ar';
+    const label = isOpen
+      ? ((dict && dict.locations && dict.locations.openNow) || (isAr ? 'مفتوح الآن' : 'Open Now'))
+      : ((dict && dict.locations && dict.locations.closedNow) || (isAr ? 'مغلق الآن' : 'Closed Now'));
+
+    // Update homepage status indicator
+    document.querySelectorAll('[data-branch-status-wrapper]').forEach((wrapper) => {
+      wrapper.classList.toggle('text-primary', isOpen);
+      wrapper.classList.toggle('text-red-600', !isOpen);
+      const dot = wrapper.querySelector('[data-branch-status-dot]');
+      if (dot) {
+        dot.classList.toggle('bg-primary', isOpen);
+        dot.classList.toggle('animate-pulse', isOpen);
+        dot.classList.toggle('bg-red-500', !isOpen);
+      }
+      const textEl = wrapper.querySelector('[data-branch-status-text]');
+      if (textEl) textEl.textContent = label;
+    });
+
+    // Update branch list status badges (branches.html)
+    document.querySelectorAll('[data-branch-status-badge]').forEach((badge) => {
+      badge.textContent = label;
+      badge.classList.toggle('text-primary', isOpen);
+      badge.classList.toggle('bg-primary-pale', isOpen);
+      badge.classList.toggle('text-red-600', !isOpen);
+      badge.classList.toggle('bg-red-50', !isOpen);
+    });
+  }
 
   let currentBranchIndex = 0;
 
@@ -447,6 +509,8 @@
 
   // Initial trigger
   updateBranchDisplay(0);
+  updateBranchOpenStatus();
+  setInterval(updateBranchOpenStatus, 60000);
 
 
   /* ============================================================
